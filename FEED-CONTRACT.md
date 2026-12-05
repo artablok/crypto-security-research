@@ -1,0 +1,84 @@
+# Public Threat Feed Contract
+
+**Maintained by:** Arta Security Lab  
+**Repository:** `artablok/crypto-security-research`  
+**Review date:** 5 December 2026
+
+This document describes the public JSON structures currently present in this repository. It is a description of observed files, not a guarantee that every record is complete, independently verified or continuously refreshed.
+
+## Feed index
+
+The current `api/index.json` advertises these public resources:
+
+- Solana token data: `database/solana.json`
+- Alert records: `alerts/alerts.json`
+
+The index is a JSON directory document, not a REST service with query parameters, authentication, rate limits or an uptime guarantee.
+
+## Solana dataset
+
+`database/solana.json` is an array of network objects. Each object contains a `network` label and a `scam_tokens` array.
+
+Observed token fields:
+
+| Field | Observed meaning |
+|---|---|
+| `name` | Display name supplied by the feed |
+| `symbol` | Display ticker supplied by the feed |
+| `address` | Token address string |
+| `type` | Feed classification, such as `Dust Attack` or `Impersonation` |
+| `status` | Feed status text |
+| `first_detected` | Detection date or year string; formats are not currently uniform |
+| `reported_by` | Reporting source label |
+| `description` | Explanatory text |
+
+Consumers must identify assets by network and address, never by name or ticker alone. The observed `first_detected` values include both year-only and full-date strings; clients should not assume strict ISO date formatting until the feed is normalized.
+
+## TRON dataset
+
+`database/tron.json` currently contains an array of token objects with fields including `chain`, `name`, `symbol`, `contract`, `decimals`, `type`, `risk`, `flags`, `description`, `recommendation` and `date_added`.
+
+This shape differs from the Solana network-object structure. Consumers should parse each feed according to its own schema rather than assuming a single cross-chain record format.
+
+## Multi-chain dataset
+
+`database/scam_tokens.json` currently contains a top-level object with `last_update`, `source`, `type` and `tokens`. Each observed token record contains `network`, `address`, `symbol` and `risk`.
+
+This is a compact index and does not contain all descriptive fields present in the Solana or TRON datasets.
+
+## Alerts
+
+`alerts/alerts.json` is an array of alert objects. Observed fields include:
+
+- `id`
+- `title`
+- `description`
+- `risk_level`
+- `chain`
+- `address`
+- `date`
+- `status`
+
+Alert consumers should deduplicate by alert ID, validate all fields and treat all text as untrusted input. Do not render alert text using unsafe HTML interpolation.
+
+## Data quality and safety notes
+
+The inspected public data currently includes placeholder/example values such as `ExampleAddress123`, `AUTO_TEST_TOKEN` and `FAKE_ADDRESS`, as well as repeated example alert records. These are not valid on-chain threat indicators and must not be interpreted as verified malicious assets.
+
+Before using these feeds in a production warning, wallet-blocking or automated-response workflow:
+
+1. Remove or isolate demonstration/test records from production feeds.
+2. Normalize network identifiers and date formats.
+3. Validate addresses against the relevant chain's address format.
+4. Define provenance, evidence links, confidence and review status for each finding.
+5. Publish explicit freshness timestamps and a correction/removal process.
+6. Treat feed content as untrusted input and render it safely.
+7. Fail closed for automated high-impact actions when data is missing, stale or malformed.
+
+## Risk interpretation
+
+Feed labels such as `HIGH`, `MEDIUM` and `LOW` are informational screening labels. They are not probabilities, independent audit findings or guarantees of fraud/safety. A missing record does not imply that an asset is safe.
+
+## Change management
+
+Changes to feed schemas should be documented here and accompanied by fixture-based validation tests. Consumers should tolerate unknown fields, but should reject malformed required identifiers and unknown network/address combinations rather than silently misclassifying them.
