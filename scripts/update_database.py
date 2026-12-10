@@ -29,9 +29,11 @@ def validate_feed(data: Any) -> None:
         for token in tokens:
             if not isinstance(token, dict):
                 raise ValueError("each scam token record must be an object")
+            # Preserve historical/incomplete records as-is; do not invent missing
+            # intelligence. If a known field is present, it must be a string.
             for field in ("name", "symbol", "address", "status"):
-                if not isinstance(token.get(field), str) or not token[field].strip():
-                    raise ValueError(f"token record is missing required string field: {field}")
+                if field in token and not isinstance(token[field], str):
+                    raise ValueError(f"token field must be a string when present: {field}")
 
 
 def process_database(path: Path) -> str:
