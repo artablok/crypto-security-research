@@ -34,10 +34,19 @@ class ResearchFeedUpdateTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_feed([{"network": "Solana", "scam_tokens": "not-a-list"}])
 
-    def test_invalid_record_is_rejected(self):
+    def test_incomplete_legacy_record_is_preserved(self):
+        # Historical entries may be incomplete; validation must not fabricate fields.
+        legacy = [{"network": "Solana", "scam_tokens": [
+            {"symbol": "OLD", "status": "Active"}
+        ]}]
+        validate_feed(legacy)
+        self.assertNotIn("name", legacy[0]["scam_tokens"][0])
+        self.assertNotIn("address", legacy[0]["scam_tokens"][0])
+
+    def test_invalid_record_field_type_is_rejected(self):
         with self.assertRaises(ValueError):
             validate_feed([{"network": "Solana", "scam_tokens": [
-                {"name": "bad", "symbol": "BAD", "status": "Active"}
+                {"name": ["not", "text"], "symbol": "BAD", "status": "Active"}
             ]}])
 
 
