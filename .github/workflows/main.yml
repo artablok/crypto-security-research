@@ -21,13 +21,16 @@ jobs:
         with:
           python-version: '3.x'
 
-      - name: Run update script
+      - name: Run research feed regression tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Validate existing research feed
         run: python scripts/update_database.py
 
       - name: Commit changes
         run: |
           git config --global user.name "security-bot"
           git config --global user.email "bot@github.com"
-          git add .
-          git commit -m "auto: update scam database" || echo "No changes"
+          git add database/solana.json research-log.txt
+          git commit -m "auto: validate research feed" || echo "No data changes"
           git push
