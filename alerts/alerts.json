@@ -9688,5 +9688,15 @@
     "address": "AUTO_TEST_TOKEN",
     "date": "2026-12-11",
     "status": "active"
+  },
+  {
+    "id": "ARTA-20261212050351",
+    "title": "Suspicious Token Detected",
+    "description": "New suspicious token detected: AUTO_TEST_TOKEN",
+    "risk_level": "MEDIUM",
+    "chain": "solana",
+    "address": "AUTO_TEST_TOKEN",
+    "date": "2026-12-12",
+    "status": "active"
   }
 ]
