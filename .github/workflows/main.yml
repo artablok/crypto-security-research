@@ -4,22 +4,50 @@ on:
   schedule:
     - cron: "0 3 * * *"
   workflow_dispatch:
+  pull_request:
+    branches: [main]
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: scam-database-update
+  cancel-in-progress: false
 
 jobs:
-  update:
+  validate:
+    permissions:
+      contents: read
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38 # v5.4.0
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s tests -v
+      - run: python scripts/update_database.py
 
+  update:
+    permissions:
+      contents: write
+      pull-requests: write
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: true
 
       - name: Setup Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38 # v5.4.0
         with:
-          python-version: '3.x'
+          python-version: "3.12"
 
       - name: Run research feed regression tests
         run: python -m unittest discover -s tests -v
@@ -27,10 +55,24 @@ jobs:
       - name: Validate existing research feed
         run: python scripts/update_database.py
 
-      - name: Commit changes
+      - name: Create reviewed update branch and pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git config --global user.name "security-bot"
-          git config --global user.email "bot@github.com"
+          set -euo pipefail
+          git config user.name "security-bot"
+          git config user.email "security-bot@users.noreply.github.com"
           git add database/solana.json research-log.txt
-          git commit -m "auto: validate research feed" || echo "No data changes"
-          git push
+          if git diff --cached --quiet; then
+            echo "No feed changes to propose."
+            exit 0
+          fi
+          branch="automation/scam-database-update"
+          git switch -C "$branch"
+          git commit -m "auto: validate research feed"
+          git push --force-with-lease origin "$branch"
+          if ! gh pr view "$branch" >/dev/null 2>&1; then
+            gh pr create --base main --head "$branch" \
+              --title "chore: propose validated scam database update" \
+              --body "Automated feed validation. Review the generated diff and regression checks before merging."
+          fi
