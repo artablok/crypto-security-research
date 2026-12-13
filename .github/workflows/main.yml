@@ -70,6 +70,7 @@ jobs:
       - name: Create reviewed update branch and pull request
         env:
           GH_TOKEN: ${{ github.token }}
+          BRANCH: automation/scam-database-update
         run: |
           set -euo pipefail
           git config user.name "security-bot"
