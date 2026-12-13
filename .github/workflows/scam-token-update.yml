@@ -64,6 +64,7 @@ jobs:
       - name: Create reviewed update branch and pull request
         env:
           GH_TOKEN: ${{ github.token }}
+          BRANCH: automation/security-research-update
         run: |
           set -euo pipefail
           git config user.name "security-bot"
