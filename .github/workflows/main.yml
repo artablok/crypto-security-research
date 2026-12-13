@@ -55,6 +55,18 @@ jobs:
       - name: Validate existing research feed
         run: python scripts/update_database.py
 
+      - name: Prepare persistent automation branch
+        env:
+          BRANCH: automation/scam-database-update
+        run: |
+          set -euo pipefail
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
+            git fetch origin "refs/heads/$BRANCH:refs/remotes/origin/$BRANCH"
+            git switch --track -C "$BRANCH" "origin/$BRANCH"
+          else
+            git switch -c "$BRANCH"
+          fi
+
       - name: Create reviewed update branch and pull request
         env:
           GH_TOKEN: ${{ github.token }}
@@ -67,10 +79,9 @@ jobs:
             echo "No feed changes to propose."
             exit 0
           fi
-          branch="automation/scam-database-update"
-          git switch -C "$branch"
+          branch="$BRANCH"
           git commit -m "auto: validate research feed"
-          git push --force-with-lease origin "$branch"
+          git push --force-with-lease --set-upstream origin "$branch"
           if ! gh pr view "$branch" >/dev/null 2>&1; then
             gh pr create --base main --head "$branch" \
               --title "chore: propose validated scam database update" \
