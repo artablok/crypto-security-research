@@ -5,22 +5,47 @@ on:
     - cron: "0 */12 * * *"
   workflow_dispatch:
 
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: security-research-update
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
-
+    timeout-minutes: 10
     steps:
-      - name: Checkout repo
-        uses: actions/checkout@v3
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: true
 
       - name: Update timestamp
         run: |
-          echo "Last research update: $(date)" >> research-log.txt
+          set -euo pipefail
+          echo "Last research update: $(date -u +'%Y-%m-%dT%H:%M:%SZ')" >> research-log.txt
 
-      - name: Commit update
+      - name: Create reviewed update branch and pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git config --global user.name "security-bot"
-          git config --global user.email "bot@github.com"
+          set -euo pipefail
+          git config user.name "security-bot"
+          git config user.email "security-bot@users.noreply.github.com"
           git add research-log.txt
+          if git diff --cached --quiet; then
+            echo "No research log changes to propose."
+            exit 0
+          fi
+          branch="automation/security-research-update"
+          git switch -C "$branch"
           git commit -m "auto: security research update"
-          git push
+          git push --force-with-lease origin "$branch"
+          if ! gh pr view "$branch" >/dev/null 2>&1; then
+            gh pr create --base main --head "$branch" \
+              --title "chore: propose security research update" \
+              --body "Automated timestamp update. Review the diff before merging."
+          fi
