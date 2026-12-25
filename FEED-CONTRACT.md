@@ -63,7 +63,15 @@ Alert consumers should deduplicate by alert ID, validate all fields and treat al
 
 ## Data quality and safety notes
 
-The inspected public data currently includes placeholder/example values such as `ExampleAddress123`, `AUTO_TEST_TOKEN` and `FAKE_ADDRESS`, as well as repeated example alert records. These are not valid on-chain threat indicators and must not be interpreted as verified malicious assets.
+On 2026-12-25 the working feeds were cleaned (task B-05): the Solana feed
+contained 161 placeholder records (`ExampleAddress123`, "Example Scam
+Token") and the alerts feed contained 1005 placeholder alerts
+(`AUTO_TEST_TOKEN`, `FAKE_ADDRESS`). These were not valid on-chain threat
+indicators and must not be interpreted as verified malicious assets. The
+complete removed history is preserved under `database/archive/` and
+`alerts/archive/` with provenance metadata; regression tests in
+`tests/test_feed_hygiene.py` keep placeholders from re-entering the
+working feeds.
 
 Before using these feeds in a production warning, wallet-blocking or automated-response workflow:
 

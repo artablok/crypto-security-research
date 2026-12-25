@@ -18,8 +18,9 @@ jobs:
         with:
           python-version: '3.10'
 
-      - name: Run auto alerts
-        run: python scripts/auto_alert.py
+      # Task B-05 (2026-12-25): scheduled generation of AUTO_TEST_TOKEN alerts
+      # was removed. auto_alert.py now requires an explicit --address and must
+      # be run manually for verified findings only.
 
       - name: Commit changes
         run: |

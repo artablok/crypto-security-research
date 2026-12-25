@@ -10,13 +10,23 @@ an open Security API and automated detection pipelines.
 
 | Feed | Scope | Update status |
 |---|---|---|
-| [`database/solana.json`](./database/solana.json) | Solana scam tokens | Automated, daily |
+| [`database/solana.json`](./database/solana.json) | Solana scam tokens | Curated records; schema-validated daily by CI |
 | [`database/tron.json`](./database/tron.json) | TRON scam tokens | Static dataset |
 | [`database/scam_tokens.json`](./database/scam_tokens.json) | Multi-chain | Static dataset |
 | [`api/index.json`](./api/index.json) | Feed index | JSON |
 
 Feed status is tracked per feed — see the table above and the
 [research log](./research-log.txt).
+
+> **Data hygiene (2026-12-25).** Synthetic/placeholder records
+> (`ExampleAddress123`, `Example Scam Token`) were removed from the working
+> Solana feed and placeholder alerts (`AUTO_TEST_TOKEN`, `FAKE_ADDRESS`)
+> from the working alerts feed. Full history is preserved under
+> [`database/archive/`](./database/archive/) and
+> [`alerts/archive/`](./alerts/archive/). Working feeds now contain curated
+> records only; scheduled automation validates the schema and appends the
+> research log — it does not manufacture threat records. CI validation
+> proves structural validity, not the accuracy of individual findings.
 
 ## Security API
 
@@ -27,8 +37,8 @@ Use cases: wallet protection, scam detection, token risk scoring, explorer warni
 
 ## Components
 
-- Database updater — [`scripts/update_database.py`](./scripts/update_database.py), GitHub Actions (daily)
-- Alert pipeline — [`scripts/auto_alert.py`](./scripts/auto_alert.py), [`alerts/alerts.json`](./alerts/alerts.json)
+- Database updater — [`scripts/update_database.py`](./scripts/update_database.py), validated daily by GitHub Actions
+- Alert pipeline — [`scripts/auto_alert.py`](./scripts/auto_alert.py) (manual, requires verified `--address`), [`alerts/alerts.json`](./alerts/alerts.json)
 - Telegram scanner — [@ArtaSecurityScannerBot](https://t.me/ArtaSecurityScannerBot)
 - Dashboard — [arta-security-dashboard](https://github.com/artablok/arta-security-dashboard)
 
