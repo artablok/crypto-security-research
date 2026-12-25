@@ -3,15 +3,19 @@ name: Research Feed Validation
 on:
   pull_request:
     paths:
-      - "database/solana.json"
-      - "scripts/update_database.py"
+      - "database/**"
+      - "alerts/**"
+      - "scripts/**"
+      - "FEED-CONTRACT.md"
       - "tests/**"
       - ".github/workflows/**"
   push:
     branches: [main]
     paths:
-      - "database/solana.json"
-      - "scripts/update_database.py"
+      - "database/**"
+      - "alerts/**"
+      - "scripts/**"
+      - "FEED-CONTRACT.md"
       - "tests/**"
       - ".github/workflows/**"
 
