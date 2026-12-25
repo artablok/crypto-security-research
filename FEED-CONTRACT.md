@@ -90,3 +90,21 @@ Feed labels such as `HIGH`, `MEDIUM` and `LOW` are informational screening label
 ## Change management
 
 Changes to feed schemas should be documented here and accompanied by fixture-based validation tests. Consumers should tolerate unknown fields, but should reject malformed required identifiers and unknown network/address combinations rather than silently misclassifying them.
+
+## Review and evidence schema (2026-12-25, proposed — pending Claude confirmation)
+
+Two optional fields formalize how records carry threat-evidence metadata:
+
+- `review_status` — string enum:
+  - `"curated"` — record has real provenance metadata (reported_by /
+    source / evidence / first_detected / links / evidence_url);
+  - `"unverified"` — legacy record retained without evidence metadata;
+    must not be presented as a confirmed finding.
+- `evidence_url` — string, http(s) URL pointing at threat evidence
+  (explorer page, report, transaction signature). Counts as provenance.
+
+Validation rules enforced by `scripts/update_database.py`:
+`evidence_url` must be an http(s) URL; placeholder provenance values
+(tbd/unknown/n/a/none/???) are rejected; records with no provenance
+metadata and no explicit `review_status` produce a warning, and
+`--strict-provenance` turns that into a failure.

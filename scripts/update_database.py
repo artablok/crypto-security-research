@@ -26,7 +26,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-PROVENANCE_FIELDS = ("reported_by", "source", "evidence", "first_detected", "links")
+PROVENANCE_FIELDS = ("reported_by", "source", "evidence", "first_detected", "links", "evidence_url")
 PLACEHOLDER_VALUES = {"tbd", "unknown", "n/a", "na", "???", "none", ""}
 BASE58_RE = re.compile(r"^[1-9A-HJ-NP-Za-km-z]{32,44}$")
 
@@ -63,6 +63,8 @@ def validate_feed(data: Any, *, strict_provenance: bool = False) -> list[str]:
             for value in prov_values:
                 if isinstance(value, str) and value.strip().lower() in PLACEHOLDER_VALUES:
                     raise ValueError(f"provenance field holds a placeholder value: {value!r}")
+            if token.get("evidence_url") is not None and not str(token["evidence_url"]).startswith(("https://", "http://")):
+                raise ValueError("evidence_url must be an http(s) URL")
             if not prov_values:
                 msg = (f"record {token.get('symbol') or token.get('name') or ident} "
                        f"has no provenance field {PROVENANCE_FIELDS}")
