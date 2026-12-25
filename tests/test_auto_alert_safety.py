@@ -83,7 +83,7 @@ class AutoAlertSafetyTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         alerts = json.loads(self.working.read_text(encoding="utf-8"))
         self.assertEqual(len(alerts), 1)
-        self.assertEqual(alerts[0]["review_status"], "confirmed")
+        self.assertEqual(alerts[0]["review_status"], "curated")
         self.assertEqual(alerts[0]["status"], "active")
         self.assertEqual(alerts[0]["evidence_url"], "https://solscan.io/token/x")
         self.assertEqual(alerts[0]["risk_level"], "UNASSESSED")
@@ -169,3 +169,27 @@ class AutoAlertSafetyTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ConfirmedNeverAutomaticTests(unittest.TestCase):
+    """review_status 'confirmed' requires manual review and can never be
+    produced automatically — not even with an evidence URL attached."""
+
+    def test_no_cli_path_emits_confirmed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            working = Path(tmp) / "a.json"
+            quarantine = Path(tmp) / "q.json"
+            env = {**os.environ, "PYTHONPATH": str(REPO_ROOT),
+                   "ALERTS_QUARANTINE_FILE": str(quarantine)}
+            run_cli("--address", VALID_ADDR,
+                    "--evidence-url", "https://solscan.io/token/x",
+                    "--alerts-file", str(working), env_extra=env)
+            run_cli("--address", VALID_ADDR,
+                    "--alerts-file", str(working), env_extra=env)
+            statuses = set()
+            if working.exists():
+                statuses |= {a["review_status"] for a in json.loads(working.read_text())}
+            if quarantine.exists():
+                statuses |= {a["review_status"] for a in json.loads(quarantine.read_text())}
+            self.assertNotIn("confirmed", statuses)
+            self.assertTrue(statuses <= {"curated", "unverified"})

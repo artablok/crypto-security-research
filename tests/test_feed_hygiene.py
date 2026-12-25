@@ -118,7 +118,7 @@ class FeedHygieneTests(unittest.TestCase):
             self.assertEqual(len(alerts), 1)
             self.assertEqual(alerts[0]["address"],
                              "DMfhf8LFSXTBTwpppTMDojXgg3kcJznUmNjkta9cM1Qk")
-            self.assertEqual(alerts[0]["review_status"], "confirmed")
+            self.assertEqual(alerts[0]["review_status"], "curated")
             self.assertFalse(quarantine_file.exists())
 
 

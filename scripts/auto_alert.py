@@ -8,7 +8,9 @@ Evidence-gated workflow (B-05 final review, 2026-12-25):
   with review_status "unverified" and must not reach the working feed
   until a human reviews it. The working alerts feed stays untouched.
 - WITH --evidence-url the record enters the working feed with
-  review_status "confirmed" and a link to threat evidence.
+  review_status "curated" and a link to threat evidence. "confirmed" is
+  NEVER assigned automatically: it requires a separate manual review,
+  and auto_alert.py has no code path that emits it.
 - Risk level is never assigned automatically: records carry
   "UNASSESSED" unless an explicit --risk-level is supplied by the
   reviewer.
@@ -138,7 +140,9 @@ def create_alert(address: str, path: str = DEFAULT_ALERTS_FILE,
         atomic_write_json(records, target)
         return record, target, False
 
-    record = new_record(address, review_status="confirmed",
+    # a bare URL is not verification: the record is curated (link
+    # attached, human-reviewed intake), never auto-confirmed
+    record = new_record(address, review_status="curated",
                         status="active", evidence_url=evidence_url,
                         risk_level=risk_level)
     records = load_records(path)
