@@ -1,7 +1,7 @@
 # Arta Security Lab — Crypto Security Research
 
 Blockchain threat intelligence from ArtaBlockchain Team: scam-token databases,
-an open Security API and automated detection pipelines.
+a documented feed contract for threat data and automated validation pipelines. (A public commercial Security API is planned but NOT released; the machine-readable feeds below are research data, not a commercial service.)
 
 ![Threat Intelligence](https://img.shields.io/badge/Threat%20Intelligence-Active-red)
 ![Solana Feed](https://img.shields.io/badge/Solana%20Feed-Daily-blue)
