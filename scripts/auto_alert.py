@@ -98,10 +98,47 @@ def create_alert(address: str, path: str = DEFAULT_ALERTS_FILE,
         "review_status": "curated",
     }
     if evidence_url:
+<<<<<<< Updated upstream
         new_alert["evidence_url"] = evidence_url
     alerts.append(new_alert)
     save_alerts(alerts, path)
     return new_alert
+=======
+        record["evidence_url"] = evidence_url
+    return record
+
+
+def create_alert(address: str, path: str = DEFAULT_ALERTS_FILE,
+                 evidence_url: str | None = None,
+                 risk_level: str = "UNASSESSED") -> dict:
+    """Returns (record, target_path, created_in_working_feed)."""
+    validate_address(address)
+    if evidence_url == "":
+        evidence_url = None
+    if evidence_url is not None and not evidence_url.startswith(("https://", "http://")):
+        raise ValueError("evidence_url must be an http(s) URL")
+    if risk_level not in RISK_LEVELS:
+        raise ValueError(f"risk_level must be one of {RISK_LEVELS}")
+
+    if not evidence_url:
+        # no evidence -> quarantine, never the working feed
+        record = new_record(address, review_status="unverified",
+                            status="quarantined", evidence_url=None,
+                            risk_level="UNASSESSED")
+        target = QUARANTINE_FILE
+        records = load_records(target)
+        records.append(record)
+        atomic_write_json(records, target)
+        return record, target, False
+
+    record = new_record(address, review_status="confirmed",
+                        status="active", evidence_url=evidence_url,
+                        risk_level=risk_level)
+    records = load_records(path)
+    records.append(record)
+    atomic_write_json(records, path)
+    return record, path, True
+>>>>>>> Stashed changes
 
 
 def main() -> int:
