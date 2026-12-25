@@ -139,37 +139,43 @@
         "symbol": "USDC",
         "status": "scam",
         "network": "solana",
-        "note": "Fake USDC.A impersonation"
+        "note": "Fake USDC.A impersonation",
+        "review_status": "unverified"
       },
       {
         "address": "Vr1UbnDPTGT4AxmW6tVRQwSnMwzT9vo82pjmcCnuqtz",
         "symbol": "USDT",
         "status": "scam",
-        "network": "solana"
+        "network": "solana",
+        "review_status": "unverified"
       },
       {
         "address": "7koyaGqHPpdEAxWQdFH9GHVW8jC4zwXgA3rFcrM1wkBK",
         "symbol": "EURC",
         "status": "scam",
-        "network": "solana"
+        "network": "solana",
+        "review_status": "unverified"
       },
       {
         "address": "4zpV5uq3Uc5GpiuujFX5EJD3CJhiELUSawMTW6Ha9age",
         "symbol": "USDT",
         "status": "scam",
-        "network": "solana"
+        "network": "solana",
+        "review_status": "unverified"
       },
       {
         "address": "GLTjENvmRTWspotyXFFDDjkiESFTgQQCaNxH7D3gGnyb",
         "symbol": "USDT",
         "status": "scam",
-        "network": "solana"
+        "network": "solana",
+        "review_status": "unverified"
       },
       {
         "address": "7HahXZBKzQZ7VBk1BTwXVeJu3Y1AQagYa2gKb9bB8Buv",
         "symbol": "USDC",
         "status": "scam",
-        "network": "solana"
+        "network": "solana",
+        "review_status": "unverified"
       },
       {
         "name": "Fake USDT",
