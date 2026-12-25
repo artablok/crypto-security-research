@@ -42,19 +42,35 @@ class FeedHygieneTests(unittest.TestCase):
             for marker in PLACEHOLDER_MARKERS:
                 self.assertNotIn(marker, text, f"{marker} found in {feed}")
 
+    def _iter_token_dicts(self, feed: Path):
+        """Yield token objects across the known feed schemas."""
+        data = json.loads(feed.read_text(encoding="utf-8"))
+        items = data if isinstance(data, list) else [data]
+        for item in items:
+            if isinstance(item, dict):
+                if isinstance(item.get("scam_tokens"), list):
+                    for token in item["scam_tokens"]:
+                        if isinstance(token, dict):
+                            yield token
+                elif isinstance(item.get("tokens"), list):
+                    for token in item["tokens"]:
+                        if isinstance(token, dict):
+                            yield token
+                elif item.get("contract") or item.get("address") or item.get("id"):
+                    yield item
+
     def test_working_feed_records_have_realistic_addresses(self):
         feeds = [f for f in WORKING_FEEDS if f.suffix == ".json"
                  and f.name != "alerts.json"]
         for feed in feeds:
-            data = json.loads(feed.read_text(encoding="utf-8"))
-            for net in data:
-                for token in net.get("scam_tokens", []):
-                    # Historical records may store the mint address in
-                    # either "address" or "id" depending on the era.
-                    ident = token.get("address") or token.get("id") or ""
-                    self.assertGreaterEqual(
-                        len(ident), 20,
-                        f"record without a plausible on-chain identifier in {feed}")
+            for token in self._iter_token_dicts(feed):
+                # Historical records may store the mint address in
+                # "address", "contract" or "id" depending on the era.
+                ident = (token.get("address") or token.get("contract")
+                         or token.get("id") or "")
+                self.assertGreaterEqual(
+                    len(ident), 20,
+                    f"record without a plausible on-chain identifier in {feed}")
 
     def test_working_feeds_are_valid_json(self):
         for feed in WORKING_FEEDS:
