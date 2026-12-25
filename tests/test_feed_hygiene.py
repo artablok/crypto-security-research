@@ -6,6 +6,7 @@ alert generation. History archived under database/archive and alerts/archive
 must stay intact.
 """
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -87,28 +88,38 @@ class FeedHygieneTests(unittest.TestCase):
     def test_auto_alert_requires_explicit_address(self):
         with tempfile.TemporaryDirectory() as tmp:
             alerts_file = Path(tmp) / "alerts.json"
+            quarantine_file = Path(tmp) / "quarantine.json"
+            env = {**os.environ, "PYTHONPATH": str(REPO_ROOT),
+                   "ALERTS_QUARANTINE_FILE": str(quarantine_file)}
             result = subprocess.run(
                 [sys.executable, str(REPO_ROOT / "scripts" / "auto_alert.py"),
                  "--alerts-file", str(alerts_file)],
-                capture_output=True, text=True)
+                capture_output=True, text=True, env=env)
             self.assertNotEqual(result.returncode, 0,
                                 "auto_alert must fail without --address")
             self.assertFalse(alerts_file.exists(),
                              "no alert file may be created without --address")
+            self.assertFalse(quarantine_file.exists())
 
-    def test_auto_alert_creates_single_verified_record(self):
+    def test_auto_alert_with_evidence_creates_single_confirmed_record(self):
         with tempfile.TemporaryDirectory() as tmp:
             alerts_file = Path(tmp) / "alerts.json"
+            quarantine_file = Path(tmp) / "quarantine.json"
+            env = {**os.environ, "PYTHONPATH": str(REPO_ROOT),
+                   "ALERTS_QUARANTINE_FILE": str(quarantine_file)}
             result = subprocess.run(
                 [sys.executable, str(REPO_ROOT / "scripts" / "auto_alert.py"),
-                 "--address", "VerifiedTokenAddress1111111111111111",
+                 "--address", "DMfhf8LFSXTBTwpppTMDojXgg3kcJznUmNjkta9cM1Qk",
+                 "--evidence-url", "https://solscan.io/token/x",
                  "--alerts-file", str(alerts_file)],
-                capture_output=True, text=True)
+                capture_output=True, text=True, env=env)
             self.assertEqual(result.returncode, 0, result.stderr)
             alerts = json.loads(alerts_file.read_text(encoding="utf-8"))
             self.assertEqual(len(alerts), 1)
             self.assertEqual(alerts[0]["address"],
-                             "VerifiedTokenAddress1111111111111111")
+                             "DMfhf8LFSXTBTwpppTMDojXgg3kcJznUmNjkta9cM1Qk")
+            self.assertEqual(alerts[0]["review_status"], "confirmed")
+            self.assertFalse(quarantine_file.exists())
 
 
 if __name__ == "__main__":
