@@ -1,18 +1,26 @@
 #!/usr/bin/env python3
-"""Create a security alert for a verified suspicious token address.
+"""Create a security alert for a suspicious token address.
 
-Safety properties (B-05 review fixes, 2026-12-25) — same guarantees as
-scripts/update_database.py:
-- never destroys data: a corrupt alerts file is backed up (timestamped
-  .bak) and the script exits non-zero instead of overwriting it;
-- atomic writes: temp file + os.replace;
-- input sanity: the token address is validated against the base58
-  alphabet/length; the alert text is derived, never free-form.
+Evidence-gated workflow (B-05 final review, 2026-12-25):
 
-The script never invents records: an address must be supplied explicitly.
-Historically it was run on a schedule without arguments and appended
-AUTO_TEST_TOKEN entries to the working alerts feed; that behavior was
-removed on 2026-12-25 (task B-05).
+- WITHOUT --evidence-url the record is NOT a confirmed threat: it is
+  written to the quarantine feed (alerts/quarantine/quarantine.json)
+  with review_status "unverified" and must not reach the working feed
+  until a human reviews it. The working alerts feed stays untouched.
+- WITH --evidence-url the record enters the working feed with
+  review_status "confirmed" and a link to threat evidence.
+- Risk level is never assigned automatically: records carry
+  "UNASSESSED" unless an explicit --risk-level is supplied by the
+  reviewer.
+
+Safety guarantees (same as scripts/update_database.py): corrupt target
+files are backed up (timestamped .bak) and never overwritten; all writes
+are atomic (temp file + os.replace).
+
+The script never invents records: an address must be supplied
+explicitly. Historically it ran on a schedule without arguments and
+appended AUTO_TEST_TOKEN entries; that behavior was removed on
+2026-12-25 (task B-05).
 """
 from __future__ import annotations
 
@@ -32,6 +40,9 @@ except ImportError:  # running as a plain script from repo root
     from scripts.update_database import BASE58_RE
 
 DEFAULT_ALERTS_FILE = "alerts/alerts.json"
+QUARANTINE_FILE = os.environ.get(
+    "ALERTS_QUARANTINE_FILE", "alerts/quarantine/quarantine.json")
+RISK_LEVELS = ("LOW", "MEDIUM", "HIGH", "UNASSESSED")
 
 
 def backup_corrupt(path: str) -> str:
@@ -41,7 +52,7 @@ def backup_corrupt(path: str) -> str:
     return backup
 
 
-def load_alerts(path: str) -> list:
+def load_records(path: str) -> list:
     try:
         with open(path, "r", encoding="utf-8") as f:
             data = json.load(f)
@@ -51,7 +62,7 @@ def load_alerts(path: str) -> list:
         backup = backup_corrupt(path)
         raise SystemExit(
             f"ERROR: {path} is not valid JSON ({exc}); original preserved at {backup}. "
-            "No data was lost. Fix or restore the alerts feed manually."
+            "No data was lost. Fix or restore the feed manually."
         ) from exc
     if not isinstance(data, list):
         backup = backup_corrupt(path)
@@ -62,12 +73,13 @@ def load_alerts(path: str) -> list:
     return data
 
 
-def save_alerts(alerts: list, path: str) -> None:
+def atomic_write_json(records: list, path: str) -> None:
     directory = os.path.dirname(path) or "."
+    os.makedirs(directory, exist_ok=True)
     fd, tmp_name = tempfile.mkstemp(dir=directory, prefix=os.path.basename(path) + ".", suffix=".tmp")
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as f:
-            json.dump(alerts, f, indent=2)
+            json.dump(records, f, indent=2)
         os.replace(tmp_name, path)
     except BaseException:
         try:
@@ -77,33 +89,28 @@ def save_alerts(alerts: list, path: str) -> None:
         raise
 
 
-def create_alert(address: str, path: str = DEFAULT_ALERTS_FILE,
-                 evidence_url: str | None = None) -> dict:
+def validate_address(address: str) -> str:
     if not address or not address.strip():
         raise ValueError("address must be a non-empty string")
     if not BASE58_RE.match(address):
         raise ValueError(f"address is not a plausible base58 token address: {address!r}")
-    if evidence_url is not None and not evidence_url.startswith(("https://", "http://")):
-        raise ValueError("evidence_url must be an http(s) URL")
-    alerts = load_alerts(path)
-    new_alert = {
+    return address
+
+
+def new_record(address: str, *, review_status: str, status: str,
+               evidence_url: str | None, risk_level: str) -> dict:
+    record = {
         "id": f"ARTA-{datetime.now(timezone.utc).strftime('%Y%m%d%H%M%S')}",
         "title": "Suspicious Token Detected",
-        "description": f"New suspicious token detected: {address}",
-        "risk_level": "MEDIUM",
+        "description": f"Suspicious token reported: {address}",
+        "risk_level": risk_level,
         "chain": "solana",
         "address": address,
         "date": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
-        "status": "active",
-        "review_status": "curated",
+        "status": status,
+        "review_status": review_status,
     }
     if evidence_url:
-<<<<<<< Updated upstream
-        new_alert["evidence_url"] = evidence_url
-    alerts.append(new_alert)
-    save_alerts(alerts, path)
-    return new_alert
-=======
         record["evidence_url"] = evidence_url
     return record
 
@@ -138,21 +145,26 @@ def create_alert(address: str, path: str = DEFAULT_ALERTS_FILE,
     records.append(record)
     atomic_write_json(records, path)
     return record, path, True
->>>>>>> Stashed changes
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--address", required=True,
-                        help="verified token address the alert is about")
+                        help="token address the alert is about")
     parser.add_argument("--evidence-url", default=None,
-                        help="optional link to threat evidence (explorer, report)")
+                        help="link to threat evidence (explorer, report, signature). "
+                             "Required for the record to enter the working feed.")
+    parser.add_argument("--risk-level", default="UNASSESSED", choices=RISK_LEVELS,
+                        help="reviewer-assigned risk; never auto-derived")
     parser.add_argument("--alerts-file", default=os.environ.get(
         "ALERTS_FILE", DEFAULT_ALERTS_FILE),
         help="path to the working alerts feed (default: alerts/alerts.json)")
     args = parser.parse_args()
-    alert = create_alert(args.address, args.alerts_file, evidence_url=args.evidence_url)
-    print(f"Alert {alert['id']} recorded for {alert['address']}")
+    record, target, in_working = create_alert(
+        args.address, args.alerts_file,
+        evidence_url=args.evidence_url, risk_level=args.risk_level)
+    where = "working feed" if in_working else "QUARANTINE (no evidence; not in working feed)"
+    print(f"Alert {record['id']} recorded for {record['address']} -> {where} ({target})")
     return 0
 
 
