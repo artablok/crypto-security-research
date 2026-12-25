@@ -91,20 +91,32 @@ Feed labels such as `HIGH`, `MEDIUM` and `LOW` are informational screening label
 
 Changes to feed schemas should be documented here and accompanied by fixture-based validation tests. Consumers should tolerate unknown fields, but should reject malformed required identifiers and unknown network/address combinations rather than silently misclassifying them.
 
-## Review and evidence schema (2026-12-25, proposed — pending Claude confirmation)
+## Review and evidence schema (2026-12-25, agreed with Claude)
 
-Two optional fields formalize how records carry threat-evidence metadata:
+Three review statuses, shared by the token feed and the alert feed:
 
-- `review_status` — string enum:
-  - `"curated"` — record has real provenance metadata (reported_by /
-    source / evidence / first_detected / links / evidence_url);
-  - `"unverified"` — legacy record retained without evidence metadata;
-    must not be presented as a confirmed finding.
-- `evidence_url` — string, http(s) URL pointing at threat evidence
-  (explorer page, report, transaction signature). Counts as provenance.
+- `unverified` — unchecked record; kept OUT of the working alert feed
+  (quarantine/drafts) until a human reviews it;
+- `curated` — reviewed record; not necessarily a confirmed threat;
+- `confirmed` — threat confirmed by a source, with evidence attached.
 
-Validation rules enforced by `scripts/update_database.py`:
-`evidence_url` must be an http(s) URL; placeholder provenance values
+`evidence_url` — string, http(s) URL pointing at threat evidence
+(explorer page, report, transaction signature).
+
+Enforcement in `scripts/auto_alert.py`:
+- without `--evidence-url` the record goes to `alerts/quarantine/quarantine.json`
+  with `review_status: "unverified"`, `status: "quarantined"`, and the
+  working feed is never touched;
+- with `--evidence-url` the record enters the working feed with
+  `review_status: "curated"`, `status: "active"` — a bare link is intake
+  evidence, not verification;
+- `review_status: "confirmed"` is assigned ONLY through a separate manual
+  review of the evidence; auto_alert.py has no code path that emits it;
+- risk level is never assigned automatically: `UNASSESSED` unless an
+  explicit `--risk-level` is supplied by the reviewer.
+
+Enforcement in `scripts/update_database.py`: `evidence_url` counts as
+provenance and must be an http(s) URL; placeholder provenance values
 (tbd/unknown/n/a/none/???) are rejected; records with no provenance
 metadata and no explicit `review_status` produce a warning, and
 `--strict-provenance` turns that into a failure.
