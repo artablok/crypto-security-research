@@ -10,7 +10,8 @@
         "status": "Active",
         "first_detected": "2026",
         "reported_by": "crypto-security-research",
-        "description": "Token impersonates USDT and appears in wallets via dust attack."
+        "description": "Token impersonates USDT and appears in wallets via dust attack.",
+        "review_status": "unverified"
       },
       {
         "name": "Fake USDT",
@@ -20,7 +21,8 @@
         "status": "Active",
         "first_detected": "2026",
         "reported_by": "Arta Security Lab",
-        "description": "Token impersonates USDT on Solana and appears in wallets via dust attack."
+        "description": "Token impersonates USDT on Solana and appears in wallets via dust attack.",
+        "review_status": "unverified"
       },
       {
         "name": "Fake USDC.A",
@@ -30,7 +32,8 @@
         "status": "Active",
         "first_detected": "2026",
         "reported_by": "Arta Security Lab",
-        "description": "Fake USDC token detected on Solana, likely used in scam or phishing."
+        "description": "Fake USDC token detected on Solana, likely used in scam or phishing.",
+        "review_status": "unverified"
       },
       {
         "name": "Fake USDT",
@@ -40,7 +43,8 @@
         "status": "Active",
         "first_detected": "2026-03-21",
         "reported_by": "Arta Security Lab",
-        "description": "Fake USDT token detected on Solana network. Likely used for phishing or scam activity."
+        "description": "Fake USDT token detected on Solana network. Likely used for phishing or scam activity.",
+        "review_status": "unverified"
       },
       {
         "name": "Fake USDT",
@@ -50,7 +54,8 @@
         "status": "Active",
         "first_detected": "2026-03-21",
         "reported_by": "Arta Security Lab",
-        "description": "Fake USDT token detected on Solana network. Likely used for phishing or scam activity."
+        "description": "Fake USDT token detected on Solana network. Likely used for phishing or scam activity.",
+        "review_status": "unverified"
       },
       {
         "name": "Fake EURC",
@@ -60,7 +65,8 @@
         "status": "Active",
         "first_detected": "2026",
         "reported_by": "Arta Security Lab",
-        "description": "Fake EURC token detected on Solana."
+        "description": "Fake EURC token detected on Solana.",
+        "review_status": "unverified"
       },
       {
         "name": "Fake USDT",
@@ -70,7 +76,8 @@
         "status": "Active",
         "first_detected": "2026-03-30",
         "reported_by": "arta_security_lab",
-        "description": "Fake USDT token on Solana used in scam airdrops."
+        "description": "Fake USDT token on Solana used in scam airdrops.",
+        "review_status": "unverified"
       },
       {
         "name": "Fake wUSDT",
@@ -80,7 +87,8 @@
         "status": "Active",
         "first_detected": "2026-03-30",
         "reported_by": "arta_security_lab",
-        "description": "Fake wrapped USDT token on Solana."
+        "description": "Fake wrapped USDT token on Solana.",
+        "review_status": "unverified"
       },
       {
         "name": "Fake USDTetv",
@@ -90,7 +98,8 @@
         "status": "Active",
         "first_detected": "2026-03-30",
         "reported_by": "arta_security_lab",
-        "description": "Fake USDT variant used in scam transfers."
+        "description": "Fake USDT variant used in scam transfers.",
+        "review_status": "unverified"
       },
       {
         "name": "Fake USDT",
@@ -100,7 +109,8 @@
         "status": "Active",
         "first_detected": "2026-03-31",
         "reported_by": "arta_security_lab",
-        "description": "Fake USDT token detected in scam activity (Solana)."
+        "description": "Fake USDT token detected in scam activity (Solana).",
+        "review_status": "unverified"
       },
       {
         "name": "Fake USDT",
@@ -110,7 +120,8 @@
         "status": "Active",
         "first_detected": "2026-03-31",
         "reported_by": "arta_security_lab",
-        "description": "Fake USDT token detected in scam activity (Solana)."
+        "description": "Fake USDT token detected in scam activity (Solana).",
+        "review_status": "unverified"
       },
       {
         "name": "Fake USDT",
@@ -120,7 +131,8 @@
         "status": "Active",
         "first_detected": "2026-03-31",
         "reported_by": "arta_security_lab",
-        "description": "Fake USDT token detected in scam activity (Solana)."
+        "description": "Fake USDT token detected in scam activity (Solana).",
+        "review_status": "unverified"
       },
       {
         "symbol": "USDT",
@@ -132,7 +144,8 @@
         "source": "Arta Security Lab",
         "type": "impersonation",
         "note": "Fake USDT token detected (impersonating Tether USD)",
-        "date_added": "2026-04-04"
+        "date_added": "2026-04-04",
+        "review_status": "unverified"
       },
       {
         "address": "3ijco7rKKeuyDbLTMYBFKvJm15811iLi4diUYjbXJMAt",
@@ -190,7 +203,8 @@
             "url": "https://solscan.io/token/4zpV5uq3Uc5GpiuujFX5EJD3CJhiELUSawMTW6Ha9age"
           }
         ],
-        "description": "This token is a fake USDT impersonation used in scam airdrops."
+        "description": "This token is a fake USDT impersonation used in scam airdrops.",
+        "review_status": "unverified"
       },
       {
         "name": "Fake USDT",
@@ -205,7 +219,8 @@
             "url": "https://solscan.io/token/Es9esoPcdPR25bPUotpCfrB7q7r2FHMUS18jEUuNTNyj"
           }
         ],
-        "description": "Token impersonates Tether USDT. Uses homoglyph characters in on-chain metadata. Solscan reputation: Scam. Supply: 499B. Mint Authority: Disabled."
+        "description": "Token impersonates Tether USDT. Uses homoglyph characters in on-chain metadata. Solscan reputation: Scam. Supply: 499B. Mint Authority: Disabled.",
+        "review_status": "unverified"
       },
       {
         "name": "Fake USDT",
@@ -220,7 +235,8 @@
             "url": "https://solscan.io/token/Es9S2hakrsvruRNdMEuChxKeMd7b2NtHAwFB4WKG8FFQ"
           }
         ],
-        "description": "Token impersonates Tether USDT. Uses homoglyph characters in on-chain metadata. Supply: 49B. Mint Authority: Disabled. Research token created by Arta Security Lab for analysis."
+        "description": "Token impersonates Tether USDT. Uses homoglyph characters in on-chain metadata. Supply: 49B. Mint Authority: Disabled. Research token created by Arta Security Lab for analysis.",
+        "review_status": "unverified"
       },
       {
         "name": "Fake USDT",
@@ -235,7 +251,8 @@
             "url": "https://solscan.io/token/Cg7SjRgpqH6fydJXsuTMTHVtwJnzALXo1ioJRmF98FkF"
           }
         ],
-        "description": "Token impersonates Tether USDT. Solscan reputation: Scam. Uses fake USDT logo from IPFS. Active dust attack distribution."
+        "description": "Token impersonates Tether USDT. Solscan reputation: Scam. Uses fake USDT logo from IPFS. Active dust attack distribution.",
+        "review_status": "unverified"
       }
     ]
   }

@@ -73,6 +73,11 @@ class FeedHygieneTests(unittest.TestCase):
                     len(ident), 20,
                     f"record without a plausible on-chain identifier in {feed}")
 
+    def test_solana_review_status_is_explicit(self):
+        for token in self._iter_token_dicts(WORKING_FEEDS[0]):
+            self.assertIn(token.get("review_status"),
+                          {"unverified", "curated", "confirmed"})
+
     def test_working_feeds_are_valid_json(self):
         for feed in WORKING_FEEDS:
             json.loads(feed.read_text(encoding="utf-8"))

@@ -124,12 +124,15 @@ dataset and warns about missing provenance (strict mode rejects it).
 
 ## Historical record status (final acceptance)
 
-The 23 working Solana records are a mix of: records with provenance
-metadata (`review_status: curated` semantics), records lacking evidence
-metadata explicitly marked `review_status: unverified` (legacy entries,
-owner-reported manual investigation — retained, not confirmed), and
-archive material under `database/archive/` + `alerts/archive/` (synthetic
-fixtures and placeholder alerts, 1161 records total, never to be
-presented as live threat intelligence). Nothing was deleted; confirmation
-of any record requires separate manual evidence review per the
-unverified/curated/confirmed schema.
+All 23 retained Solana records are historical research records explicitly
+marked `review_status: unverified` pending independent evidence review.
+Past manual investigation is owner-reported; the retained original
+classification and status fields are historical source metadata, not
+current independently confirmed threat verdicts. Do not treat them as
+automatic blocking or safety decisions.
+
+The separate archives preserve 1,168 test records: 161 Solana synthetic
+fixtures and 1,007 placeholder alerts. These must never be presented as
+live or independently confirmed threats. Original record fields and
+archives are preserved. Confirmation requires separate manual evidence
+review under the publication schema above.
