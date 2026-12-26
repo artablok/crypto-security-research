@@ -28,7 +28,7 @@ https://raw.githubusercontent.com/artablok/crypto-security-research/main/api/ind
 
 ## Contact
 
-security@artablok.org
+support@artablockchain.in
 
 ## Disclaimer
 

@@ -65,7 +65,7 @@ Alert consumers should deduplicate by alert ID, validate all fields and treat al
 
 On 2026-12-25 the working feeds were cleaned (task B-05): the Solana feed
 contained 161 placeholder records (`ExampleAddress123`, "Example Scam
-Token") and the alerts feed contained 1005 placeholder alerts
+Token") and the alerts feed contained 1007 placeholder alerts
 (`AUTO_TEST_TOKEN`, `FAKE_ADDRESS`). These were not valid on-chain threat
 indicators and must not be interpreted as verified malicious assets. The
 complete removed history is preserved under `database/archive/` and
@@ -120,3 +120,16 @@ not the truth of the evidence or identity of the reviewer.
 
 `scripts/update_database.py` validates evidence URL syntax in the token
 dataset and warns about missing provenance (strict mode rejects it).
+
+
+## Historical record status (final acceptance)
+
+The 23 working Solana records are a mix of: records with provenance
+metadata (`review_status: curated` semantics), records lacking evidence
+metadata explicitly marked `review_status: unverified` (legacy entries,
+owner-reported manual investigation — retained, not confirmed), and
+archive material under `database/archive/` + `alerts/archive/` (synthetic
+fixtures and placeholder alerts, 1161 records total, never to be
+presented as live threat intelligence). Nothing was deleted; confirmation
+of any record requires separate manual evidence review per the
+unverified/curated/confirmed schema.
