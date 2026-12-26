@@ -91,20 +91,32 @@ Feed labels such as `HIGH`, `MEDIUM` and `LOW` are informational screening label
 
 Changes to feed schemas should be documented here and accompanied by fixture-based validation tests. Consumers should tolerate unknown fields, but should reject malformed required identifiers and unknown network/address combinations rather than silently misclassifying them.
 
-## Review and evidence schema (2026-12-25, proposed — pending Claude confirmation)
+## Review and evidence schema (2026-12-25)
 
-Two optional fields formalize how records carry threat-evidence metadata:
+- `unverified` — an unchecked report. Local quarantine only for new alerts.
+- `curated` — a collected or reviewed research record, not a confirmed threat.
+  Historical token datasets may include incomplete or curated records.
+- `confirmed` — evidence has actually been reviewed by a human. A URL alone
+  or a command-line flag does not establish a threat.
 
-- `review_status` — string enum:
-  - `"curated"` — record has real provenance metadata (reported_by /
-    source / evidence / first_detected / links / evidence_url);
-  - `"unverified"` — legacy record retained without evidence metadata;
-    must not be presented as a confirmed finding.
-- `evidence_url` — string, http(s) URL pointing at threat evidence
-  (explorer page, report, transaction signature). Counts as provenance.
+**Intake:** `scripts/auto_alert.py` always writes to the local, Git-ignored
+`alerts/quarantine/quarantine.json` (or its configured quarantine path),
+even when a URL is supplied. Every report is `unverified`, `quarantined`,
+`UNASSESSED`; `received_at` is intake time, not detection date. It rejects
+assessed risk and malformed evidence URLs. URL validation is syntactic only:
+HTTPS, nonempty host, no credentials. It does not open or verify the URL.
 
-Validation rules enforced by `scripts/update_database.py`:
-`evidence_url` must be an http(s) URL; placeholder provenance values
-(tbd/unknown/n/a/none/???) are rejected; records with no provenance
-metadata and no explicit `review_status` produce a warning, and
-`--strict-provenance` turns that into a failure.
+**Publication:** `scripts/promote_alert.py` is disabled. Publish new alerts
+only through a separately reviewed pull request after checking that the
+evidence supports the exact network/address and finding. An independent
+reviewer must accept the change before merge. A public alert requires an ID,
+a network and plausible address, `review_status: "confirmed"`,
+`status: "active"`, an HTTPS `evidence_url`, `reviewed_by`, a timezone-aware
+ISO-8601 `reviewed_at`, and `review_rationale` explaining the evidence.
+Risk is an explicitly assessed value or `UNASSESSED`; no risk inference from
+a URL. Do not invent discovery dates or put secrets or personal data in a
+public report. Do not commit the quarantine. CI checks the required metadata,
+not the truth of the evidence or identity of the reviewer.
+
+`scripts/update_database.py` validates evidence URL syntax in the token
+dataset and warns about missing provenance (strict mode rejects it).

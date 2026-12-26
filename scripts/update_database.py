@@ -25,10 +25,24 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 PROVENANCE_FIELDS = ("reported_by", "source", "evidence", "first_detected", "links", "evidence_url")
 PLACEHOLDER_VALUES = {"tbd", "unknown", "n/a", "na", "???", "none", ""}
 BASE58_RE = re.compile(r"^[1-9A-HJ-NP-Za-km-z]{32,44}$")
+
+
+def validate_evidence_url(value: str) -> None:
+    """Validate syntax only; never fetch or trust a URL as evidence."""
+    if not isinstance(value, str) or not value or any(c.isspace() or ord(c) < 32 or ord(c) == 127 for c in value) or "\\" in value:
+        raise ValueError("evidence_url must be a non-empty HTTPS URL")
+    try:
+        parsed = urlsplit(value)
+        if parsed.scheme != "https" or not parsed.hostname or parsed.username is not None or parsed.password is not None:
+            raise ValueError("evidence_url requires HTTPS, a host and no credentials")
+        _ = parsed.port
+    except ValueError as exc:
+        raise ValueError("evidence_url requires a valid HTTPS URL with host and no credentials") from exc
 
 
 def validate_feed(data: Any, *, strict_provenance: bool = False) -> list[str]:
@@ -63,8 +77,8 @@ def validate_feed(data: Any, *, strict_provenance: bool = False) -> list[str]:
             for value in prov_values:
                 if isinstance(value, str) and value.strip().lower() in PLACEHOLDER_VALUES:
                     raise ValueError(f"provenance field holds a placeholder value: {value!r}")
-            if token.get("evidence_url") is not None and not str(token["evidence_url"]).startswith(("https://", "http://")):
-                raise ValueError("evidence_url must be an http(s) URL")
+            if token.get("evidence_url") is not None:
+                validate_evidence_url(token["evidence_url"])
             if not prov_values:
                 msg = (f"record {token.get('symbol') or token.get('name') or ident} "
                        f"has no provenance field {PROVENANCE_FIELDS}")

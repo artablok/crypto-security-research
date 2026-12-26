@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+<<<<<<< HEAD
 """Promote a quarantined alert to the working feed after MANUAL review.
 
 This is the only path from quarantine to publication. The reviewer must
@@ -39,3 +40,14 @@ def main():
 
 if __name__ == "__main__":
     main()
+=======
+"""Publication via this historical CLI is disabled (B-05).
+
+Review evidence independently and propose a reviewed working-feed change
+through a separate GitHub pull request. Never publish the quarantine.
+"""
+import sys
+
+if __name__ == "__main__":
+    sys.exit("Publication disabled: use a manually reviewed pull request with evidence, reviewer, review time and rationale; no files changed.")
+>>>>>>> origin/review/b05-quarantine-only-2026-12-25

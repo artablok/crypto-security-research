@@ -101,7 +101,7 @@ class FeedHygieneTests(unittest.TestCase):
                              "no alert file may be created without --address")
             self.assertFalse(quarantine_file.exists())
 
-    def test_auto_alert_with_evidence_creates_single_confirmed_record(self):
+    def test_auto_alert_with_evidence_creates_only_local_draft(self):
         with tempfile.TemporaryDirectory() as tmp:
             alerts_file = Path(tmp) / "alerts.json"
             quarantine_file = Path(tmp) / "quarantine.json"
@@ -109,17 +109,18 @@ class FeedHygieneTests(unittest.TestCase):
                    "ALERTS_QUARANTINE_FILE": str(quarantine_file)}
             result = subprocess.run(
                 [sys.executable, str(REPO_ROOT / "scripts" / "auto_alert.py"),
-                 "--address", "DMfhf8LFSXTBTwpppTMDojXgg3kcJznUmNjkta9cM1Qk",
-                 "--evidence-url", "https://solscan.io/token/x",
+                 "--address", "2" * 32,
+                 "--evidence-url", "https://example.invalid/lead",
                  "--alerts-file", str(alerts_file)],
                 capture_output=True, text=True, env=env)
             self.assertEqual(result.returncode, 0, result.stderr)
-            alerts = json.loads(alerts_file.read_text(encoding="utf-8"))
+            self.assertFalse(alerts_file.exists())
+            alerts = json.loads(quarantine_file.read_text(encoding="utf-8"))
             self.assertEqual(len(alerts), 1)
-            self.assertEqual(alerts[0]["address"],
-                             "DMfhf8LFSXTBTwpppTMDojXgg3kcJznUmNjkta9cM1Qk")
-            self.assertEqual(alerts[0]["review_status"], "curated")
-            self.assertFalse(quarantine_file.exists())
+            self.assertEqual(alerts[0]["address"], "2" * 32)
+            self.assertEqual(alerts[0]["review_status"], "unverified")
+            self.assertEqual(alerts[0]["status"], "quarantined")
+            self.assertEqual(alerts[0]["risk_level"], "UNASSESSED")
 
 
 if __name__ == "__main__":

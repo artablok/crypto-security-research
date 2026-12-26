@@ -1,31 +1,41 @@
-import json, os, subprocess, sys, tempfile, unittest
+"""The historical promotion CLI must fail closed without modifying files."""
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
 from pathlib import Path
-ROOT = Path(__file__).resolve().parent.parent
+
+ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "promote_alert.py"
-ADDR = "DMfhf8LFSXTBTwpppTMDojXgg3kcJznUmNjkta9cM1Qk"
+
 
 class PromoteTests(unittest.TestCase):
-    def _mk(self, tmp):
-        w, q = Path(tmp)/"a.json", Path(tmp)/"q.json"
-        q.write_text(json.dumps([{"id": "ARTA-X", "address": ADDR, "review_status": "unverified", "status": "quarantined"}]))
-        env = dict(os.environ, PYTHONPATH=str(ROOT), ALERTS_QUARANTINE_FILE=str(q), ALERTS_FILE=str(w))
-        return w, q, env
-    def test_promote_moves_record(self):
+    def test_all_cli_paths_disabled(self):
         with tempfile.TemporaryDirectory() as tmp:
-            w, q, env = self._mk(tmp)
-            r = subprocess.run([sys.executable, str(SCRIPT), "--id", "ARTA-X", "--confirm-reviewed"], capture_output=True, text=True, env=env)
-            self.assertEqual(r.returncode, 0, r.stderr)
-            rec = json.loads(w.read_text())[0]
-            self.assertEqual((rec["review_status"], rec["status"]), ("confirmed", "active"))
-            self.assertEqual(json.loads(q.read_text()), [])
-    def test_promote_requires_explicit_confirmation(self):
+            w, q = Path(tmp)/"alerts.json", Path(tmp)/"quarantine.json"
+            w.write_bytes(b'[]\n')
+            q.write_bytes(b'[{"id":"TEST","review_status":"unverified"}]\n')
+            prior = (w.read_bytes(), q.read_bytes())
+            env = dict(os.environ, ALERTS_QUARANTINE_FILE=str(q), ALERTS_FILE=str(w))
+            for args in ([], ["--id","TEST"], ["--id","TEST","--confirm-reviewed"]):
+                with self.subTest(args=args):
+                    r = subprocess.run([sys.executable, str(SCRIPT), *args],
+                                       capture_output=True, text=True, env=env)
+                    self.assertNotEqual(r.returncode, 0)
+                    self.assertIn("Publication disabled", r.stderr)
+                    self.assertEqual((w.read_bytes(), q.read_bytes()), prior)
+
+    def test_no_files_created_by_promotion(self):
         with tempfile.TemporaryDirectory() as tmp:
-            w, q, env = self._mk(tmp)
-            r = subprocess.run([sys.executable, str(SCRIPT), "--id", "ARTA-X"], capture_output=True, text=True, env=env)
+            w, q = Path(tmp)/"alerts.json", Path(tmp)/"quarantine.json"
+            env = dict(os.environ, ALERTS_QUARANTINE_FILE=str(q), ALERTS_FILE=str(w))
+            r = subprocess.run([sys.executable, str(SCRIPT), "--id","TEST","--confirm-reviewed"],
+                               capture_output=True, text=True, env=env)
             self.assertNotEqual(r.returncode, 0)
             self.assertFalse(w.exists())
-    def test_unknown_id_rejected(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            w, q, env = self._mk(tmp)
-            r = subprocess.run([sys.executable, str(SCRIPT), "--id", "NOPE", "--confirm-reviewed"], capture_output=True, text=True, env=env)
-            self.assertNotEqual(r.returncode, 0)
+            self.assertFalse(q.exists())
+
+
+if __name__ == "__main__":
+    unittest.main()
