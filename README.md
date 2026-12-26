@@ -1,16 +1,15 @@
 # Arta Security Lab — Crypto Security Research
 
 Blockchain threat intelligence from ArtaBlockchain Team: scam-token databases,
-an open Security API and automated detection pipelines.
+a documented feed contract for threat data and automated validation pipelines. (A public commercial Security API is planned but NOT released; the machine-readable feeds below are research data, not a commercial service.)
 
-![Threat Intelligence](https://img.shields.io/badge/Threat%20Intelligence-Active-red)
-![Solana Feed](https://img.shields.io/badge/Solana%20Feed-Daily-blue)
 
-## Live threat feeds
+
+## Research feeds
 
 | Feed | Scope | Update status |
 |---|---|---|
-| [`database/solana.json`](./database/solana.json) | Solana scam tokens | Automated, daily |
+| [`database/solana.json`](./database/solana.json) | Solana scam tokens | Historical research records; CI validates structure |
 | [`database/tron.json`](./database/tron.json) | TRON scam tokens | Static dataset |
 | [`database/scam_tokens.json`](./database/scam_tokens.json) | Multi-chain | Static dataset |
 | [`api/index.json`](./api/index.json) | Feed index | JSON |
@@ -18,17 +17,26 @@ an open Security API and automated detection pipelines.
 Feed status is tracked per feed — see the table above and the
 [research log](./research-log.txt).
 
-## Security API
+> **Data hygiene (2026-12-25).** Synthetic/placeholder records
+> (`ExampleAddress123`, `Example Scam Token`) were removed from the working
+> Solana feed and placeholder alerts (`AUTO_TEST_TOKEN`, `FAKE_ADDRESS`)
+> from the working alerts feed. Full history is preserved under
+> [`database/archive/`](./database/archive/) and
+> [`alerts/archive/`](./alerts/archive/). Working feeds retain historical research records; automated validation
+> does not manufacture threat records. CI validation
+> proves structural validity, not the accuracy of individual findings.
 
-Base URL:
+## Research feed index (not commercial API)
+
+JSON directory:
 `https://raw.githubusercontent.com/artablok/crypto-security-research/main/api/index.json`
 
 Use cases: wallet protection, scam detection, token risk scoring, explorer warnings.
 
 ## Components
 
-- Database updater — [`scripts/update_database.py`](./scripts/update_database.py), GitHub Actions (daily)
-- Alert pipeline — [`scripts/auto_alert.py`](./scripts/auto_alert.py), [`alerts/alerts.json`](./alerts/alerts.json)
+- Database updater — [`scripts/update_database.py`](./scripts/update_database.py), validated daily by GitHub Actions
+- Alert pipeline — [`scripts/auto_alert.py`](./scripts/auto_alert.py) (local quarantine only; publication by separately reviewed PR), [`alerts/alerts.json`](./alerts/alerts.json)
 - Telegram scanner — [@ArtaSecurityScannerBot](https://t.me/ArtaSecurityScannerBot)
 - Dashboard — [arta-security-dashboard](https://github.com/artablok/arta-security-dashboard)
 
@@ -36,8 +44,8 @@ Use cases: wallet protection, scam detection, token risk scoring, explorer warni
 
 | Component | Status |
 |---|---|
-| Security API | Active |
-| Threat database | Active |
+| Commercial Security API | Not released |
+| Threat database | Research datasets; verification varies |
 | Telegram security bot | Active |
 | Wallet risk scanner | In development |
 | AI security engine | In development |

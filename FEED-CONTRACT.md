@@ -63,7 +63,15 @@ Alert consumers should deduplicate by alert ID, validate all fields and treat al
 
 ## Data quality and safety notes
 
-The inspected public data currently includes placeholder/example values such as `ExampleAddress123`, `AUTO_TEST_TOKEN` and `FAKE_ADDRESS`, as well as repeated example alert records. These are not valid on-chain threat indicators and must not be interpreted as verified malicious assets.
+On 2026-12-25 the working feeds were cleaned (task B-05): the Solana feed
+contained 161 placeholder records (`ExampleAddress123`, "Example Scam
+Token") and the alerts feed contained 1007 placeholder alerts
+(`AUTO_TEST_TOKEN`, `FAKE_ADDRESS`). These were not valid on-chain threat
+indicators and must not be interpreted as verified malicious assets. The
+complete removed history is preserved under `database/archive/` and
+`alerts/archive/` with provenance metadata; regression tests in
+`tests/test_feed_hygiene.py` keep placeholders from re-entering the
+working feeds.
 
 Before using these feeds in a production warning, wallet-blocking or automated-response workflow:
 
@@ -82,3 +90,49 @@ Feed labels such as `HIGH`, `MEDIUM` and `LOW` are informational screening label
 ## Change management
 
 Changes to feed schemas should be documented here and accompanied by fixture-based validation tests. Consumers should tolerate unknown fields, but should reject malformed required identifiers and unknown network/address combinations rather than silently misclassifying them.
+
+## Review and evidence schema (2026-12-25)
+
+- `unverified` — an unchecked report. Local quarantine only for new alerts.
+- `curated` — a collected or reviewed research record, not a confirmed threat.
+  Historical token datasets may include incomplete or curated records.
+- `confirmed` — evidence has actually been reviewed by a human. A URL alone
+  or a command-line flag does not establish a threat.
+
+**Intake:** `scripts/auto_alert.py` always writes to the local, Git-ignored
+`alerts/quarantine/quarantine.json` (or its configured quarantine path),
+even when a URL is supplied. Every report is `unverified`, `quarantined`,
+`UNASSESSED`; `received_at` is intake time, not detection date. It rejects
+assessed risk and malformed evidence URLs. URL validation is syntactic only:
+HTTPS, nonempty host, no credentials. It does not open or verify the URL.
+
+**Publication:** `scripts/promote_alert.py` is disabled. Publish new alerts
+only through a separately reviewed pull request after checking that the
+evidence supports the exact network/address and finding. An independent
+reviewer must accept the change before merge. A public alert requires an ID,
+a network and plausible address, `review_status: "confirmed"`,
+`status: "active"`, an HTTPS `evidence_url`, `reviewed_by`, a timezone-aware
+ISO-8601 `reviewed_at`, and `review_rationale` explaining the evidence.
+Risk is an explicitly assessed value or `UNASSESSED`; no risk inference from
+a URL. Do not invent discovery dates or put secrets or personal data in a
+public report. Do not commit the quarantine. CI checks the required metadata,
+not the truth of the evidence or identity of the reviewer.
+
+`scripts/update_database.py` validates evidence URL syntax in the token
+dataset and warns about missing provenance (strict mode rejects it).
+
+
+## Historical record status (final acceptance)
+
+All 23 retained Solana records are historical research records explicitly
+marked `review_status: unverified` pending independent evidence review.
+Past manual investigation is owner-reported; the retained original
+classification and status fields are historical source metadata, not
+current independently confirmed threat verdicts. Do not treat them as
+automatic blocking or safety decisions.
+
+The separate archives preserve 1,168 test records: 161 Solana synthetic
+fixtures and 1,007 placeholder alerts. These must never be presented as
+live or independently confirmed threats. Original record fields and
+archives are preserved. Confirmation requires separate manual evidence
+review under the publication schema above.

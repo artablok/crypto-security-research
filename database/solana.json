@@ -10,7 +10,8 @@
         "status": "Active",
         "first_detected": "2026",
         "reported_by": "crypto-security-research",
-        "description": "Token impersonates USDT and appears in wallets via dust attack."
+        "description": "Token impersonates USDT and appears in wallets via dust attack.",
+        "review_status": "unverified"
       },
       {
         "name": "Fake USDT",
@@ -20,7 +21,8 @@
         "status": "Active",
         "first_detected": "2026",
         "reported_by": "Arta Security Lab",
-        "description": "Token impersonates USDT on Solana and appears in wallets via dust attack."
+        "description": "Token impersonates USDT on Solana and appears in wallets via dust attack.",
+        "review_status": "unverified"
       },
       {
         "name": "Fake USDC.A",
@@ -30,7 +32,8 @@
         "status": "Active",
         "first_detected": "2026",
         "reported_by": "Arta Security Lab",
-        "description": "Fake USDC token detected on Solana, likely used in scam or phishing."
+        "description": "Fake USDC token detected on Solana, likely used in scam or phishing.",
+        "review_status": "unverified"
       },
       {
         "name": "Fake USDT",
@@ -40,7 +43,8 @@
         "status": "Active",
         "first_detected": "2026-03-21",
         "reported_by": "Arta Security Lab",
-        "description": "Fake USDT token detected on Solana network. Likely used for phishing or scam activity."
+        "description": "Fake USDT token detected on Solana network. Likely used for phishing or scam activity.",
+        "review_status": "unverified"
       },
       {
         "name": "Fake USDT",
@@ -50,7 +54,8 @@
         "status": "Active",
         "first_detected": "2026-03-21",
         "reported_by": "Arta Security Lab",
-        "description": "Fake USDT token detected on Solana network. Likely used for phishing or scam activity."
+        "description": "Fake USDT token detected on Solana network. Likely used for phishing or scam activity.",
+        "review_status": "unverified"
       },
       {
         "name": "Fake EURC",
@@ -60,97 +65,8 @@
         "status": "Active",
         "first_detected": "2026",
         "reported_by": "Arta Security Lab",
-        "description": "Fake EURC token detected on Solana."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-03-22",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-03-23",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-03-24",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-03-25",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-03-26",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-03-27",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-03-28",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-03-29",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-03-30",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
+        "description": "Fake EURC token detected on Solana.",
+        "review_status": "unverified"
       },
       {
         "name": "Fake USDT",
@@ -160,7 +76,8 @@
         "status": "Active",
         "first_detected": "2026-03-30",
         "reported_by": "arta_security_lab",
-        "description": "Fake USDT token on Solana used in scam airdrops."
+        "description": "Fake USDT token on Solana used in scam airdrops.",
+        "review_status": "unverified"
       },
       {
         "name": "Fake wUSDT",
@@ -170,7 +87,8 @@
         "status": "Active",
         "first_detected": "2026-03-30",
         "reported_by": "arta_security_lab",
-        "description": "Fake wrapped USDT token on Solana."
+        "description": "Fake wrapped USDT token on Solana.",
+        "review_status": "unverified"
       },
       {
         "name": "Fake USDTetv",
@@ -180,17 +98,8 @@
         "status": "Active",
         "first_detected": "2026-03-30",
         "reported_by": "arta_security_lab",
-        "description": "Fake USDT variant used in scam transfers."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-03-31",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
+        "description": "Fake USDT variant used in scam transfers.",
+        "review_status": "unverified"
       },
       {
         "name": "Fake USDT",
@@ -200,7 +109,8 @@
         "status": "Active",
         "first_detected": "2026-03-31",
         "reported_by": "arta_security_lab",
-        "description": "Fake USDT token detected in scam activity (Solana)."
+        "description": "Fake USDT token detected in scam activity (Solana).",
+        "review_status": "unverified"
       },
       {
         "name": "Fake USDT",
@@ -210,7 +120,8 @@
         "status": "Active",
         "first_detected": "2026-03-31",
         "reported_by": "arta_security_lab",
-        "description": "Fake USDT token detected in scam activity (Solana)."
+        "description": "Fake USDT token detected in scam activity (Solana).",
+        "review_status": "unverified"
       },
       {
         "name": "Fake USDT",
@@ -220,7 +131,8 @@
         "status": "Active",
         "first_detected": "2026-03-31",
         "reported_by": "arta_security_lab",
-        "description": "Fake USDT token detected in scam activity (Solana)."
+        "description": "Fake USDT token detected in scam activity (Solana).",
+        "review_status": "unverified"
       },
       {
         "symbol": "USDT",
@@ -232,44 +144,51 @@
         "source": "Arta Security Lab",
         "type": "impersonation",
         "note": "Fake USDT token detected (impersonating Tether USD)",
-        "date_added": "2026-04-04"
+        "date_added": "2026-04-04",
+        "review_status": "unverified"
       },
       {
         "address": "3ijco7rKKeuyDbLTMYBFKvJm15811iLi4diUYjbXJMAt",
         "symbol": "USDC",
         "status": "scam",
         "network": "solana",
-        "note": "Fake USDC.A impersonation"
+        "note": "Fake USDC.A impersonation",
+        "review_status": "unverified"
       },
       {
         "address": "Vr1UbnDPTGT4AxmW6tVRQwSnMwzT9vo82pjmcCnuqtz",
         "symbol": "USDT",
         "status": "scam",
-        "network": "solana"
+        "network": "solana",
+        "review_status": "unverified"
       },
       {
         "address": "7koyaGqHPpdEAxWQdFH9GHVW8jC4zwXgA3rFcrM1wkBK",
         "symbol": "EURC",
         "status": "scam",
-        "network": "solana"
+        "network": "solana",
+        "review_status": "unverified"
       },
       {
         "address": "4zpV5uq3Uc5GpiuujFX5EJD3CJhiELUSawMTW6Ha9age",
         "symbol": "USDT",
         "status": "scam",
-        "network": "solana"
+        "network": "solana",
+        "review_status": "unverified"
       },
       {
         "address": "GLTjENvmRTWspotyXFFDDjkiESFTgQQCaNxH7D3gGnyb",
         "symbol": "USDT",
         "status": "scam",
-        "network": "solana"
+        "network": "solana",
+        "review_status": "unverified"
       },
       {
         "address": "7HahXZBKzQZ7VBk1BTwXVeJu3Y1AQagYa2gKb9bB8Buv",
         "symbol": "USDC",
         "status": "scam",
-        "network": "solana"
+        "network": "solana",
+        "review_status": "unverified"
       },
       {
         "name": "Fake USDT",
@@ -284,7 +203,8 @@
             "url": "https://solscan.io/token/4zpV5uq3Uc5GpiuujFX5EJD3CJhiELUSawMTW6Ha9age"
           }
         ],
-        "description": "This token is a fake USDT impersonation used in scam airdrops."
+        "description": "This token is a fake USDT impersonation used in scam airdrops.",
+        "review_status": "unverified"
       },
       {
         "name": "Fake USDT",
@@ -299,7 +219,8 @@
             "url": "https://solscan.io/token/Es9esoPcdPR25bPUotpCfrB7q7r2FHMUS18jEUuNTNyj"
           }
         ],
-        "description": "Token impersonates Tether USDT. Uses homoglyph characters in on-chain metadata. Solscan reputation: Scam. Supply: 499B. Mint Authority: Disabled."
+        "description": "Token impersonates Tether USDT. Uses homoglyph characters in on-chain metadata. Solscan reputation: Scam. Supply: 499B. Mint Authority: Disabled.",
+        "review_status": "unverified"
       },
       {
         "name": "Fake USDT",
@@ -314,7 +235,8 @@
             "url": "https://solscan.io/token/Es9S2hakrsvruRNdMEuChxKeMd7b2NtHAwFB4WKG8FFQ"
           }
         ],
-        "description": "Token impersonates Tether USDT. Uses homoglyph characters in on-chain metadata. Supply: 49B. Mint Authority: Disabled. Research token created by Arta Security Lab for analysis."
+        "description": "Token impersonates Tether USDT. Uses homoglyph characters in on-chain metadata. Supply: 49B. Mint Authority: Disabled. Research token created by Arta Security Lab for analysis.",
+        "review_status": "unverified"
       },
       {
         "name": "Fake USDT",
@@ -329,1517 +251,8 @@
             "url": "https://solscan.io/token/Cg7SjRgpqH6fydJXsuTMTHVtwJnzALXo1ioJRmF98FkF"
           }
         ],
-        "description": "Token impersonates Tether USDT. Solscan reputation: Scam. Uses fake USDT logo from IPFS. Active dust attack distribution."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-07-12",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-07-13",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-07-14",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-07-15",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-07-16",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-07-17",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-07-18",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-07-19",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-07-20",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-07-21",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-07-22",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-07-23",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-07-24",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-07-25",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-07-26",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-07-27",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-07-28",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-07-29",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-07-30",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-07-31",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-08-01",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-08-02",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-08-03",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-08-04",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-08-05",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-08-06",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-08-07",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-08-08",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-08-09",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-08-10",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-08-11",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-08-12",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-08-13",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-08-14",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-08-15",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-08-16",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-08-17",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-08-18",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-08-19",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-08-20",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-08-21",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-08-22",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-08-23",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-08-24",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-08-25",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-08-26",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-08-27",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-08-28",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-08-29",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-08-30",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-08-31",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-09-01",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-09-02",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-09-03",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-09-04",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-09-05",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-09-06",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-09-07",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-09-08",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-09-09",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-09-10",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-09-11",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-09-12",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-09-13",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-09-14",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-09-15",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-09-16",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-09-17",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-09-18",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-09-19",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-09-20",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-09-21",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-09-22",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-09-23",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-09-24",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-09-25",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-09-26",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-09-27",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-09-28",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-09-29",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-09-30",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-10-01",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-10-02",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-10-03",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-10-04",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-10-05",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-10-06",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-10-07",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-10-08",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-10-09",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-10-10",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-10-11",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-10-12",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-10-13",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-10-14",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-10-15",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-10-16",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-10-17",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-10-18",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-10-19",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-10-20",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-10-21",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-10-22",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-10-23",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-10-24",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-10-25",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-10-26",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-10-27",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-10-28",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-10-29",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-10-30",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-10-31",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-11-01",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-11-02",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-11-03",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-11-04",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-11-05",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-11-06",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-11-07",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-11-08",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-11-09",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-11-10",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-11-11",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-11-12",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-11-13",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-11-14",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-11-15",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-11-16",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-11-17",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-11-18",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-11-19",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-11-20",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-11-21",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-11-22",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-11-23",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-11-24",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-11-25",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-11-26",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-11-27",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-11-28",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-11-29",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-11-30",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-12-01",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-12-03",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-12-04",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-12-05",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-12-06",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-12-07",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-12-08",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-12-09",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
-      },
-      {
-        "name": "Example Scam Token",
-        "symbol": "SCAM",
-        "address": "ExampleAddress123",
-        "type": "Impersonation",
-        "status": "Active",
-        "first_detected": "2026-12-10",
-        "reported_by": "crypto-security-research",
-        "description": "Automatically detected scam token example."
+        "description": "Token impersonates Tether USDT. Solscan reputation: Scam. Uses fake USDT logo from IPFS. Active dust attack distribution.",
+        "review_status": "unverified"
       }
     ]
   }

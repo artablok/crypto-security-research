@@ -14,7 +14,8 @@ class ResearchFeedUpdateTests(unittest.TestCase):
                 "network": "Solana",
                 "scam_tokens": [{
                     "name": "Reported token", "symbol": "RPT",
-                    "address": "ExampleAddress", "status": "Active"
+                    "address": "DMfhf8LFSXTBTwpppTMDojXgg3kcJznUmNjkta9cM1Qk", "status": "Active",
+                    "reported_by": "test"
                 }]
             }], indent=2) + "\n"
             path.write_text(original, encoding="utf-8")
@@ -22,7 +23,6 @@ class ResearchFeedUpdateTests(unittest.TestCase):
             self.assertEqual(path.read_text(encoding="utf-8"), original)
             self.assertIn("1 existing records", message)
             self.assertNotIn("Example Scam Token", path.read_text(encoding="utf-8"))
-
     def test_missing_feed_creates_empty_structure(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "database" / "solana.json"
