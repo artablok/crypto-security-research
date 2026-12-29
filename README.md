@@ -52,7 +52,7 @@ Use cases: wallet protection, scam detection, token risk scoring, explorer warni
 
 ## Research log
 
-Machine-readable activity log: [`research-log.txt`](./research-log.txt) (updated automatically).
+Historical activity log: [`research-log.txt`](./research-log.txt). Automatic timestamps ended in December 2026; the file is kept unchanged.
 
 ## Report a scam token
 
